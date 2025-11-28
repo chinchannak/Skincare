@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lush Skin - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-r from-pink-100 to-purple-100">
+
+  <div class="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-md text-center">
+    <h1 class="text-3xl font-bold text-pink-600 mb-4">Lush Skin Login</h1>
+    <p class="text-gray-600 mb-6">Login to explore your personalized skincare routine 💆‍♀️</p>
+
+    <!-- Login with Facebook -->
+    <button class="w-full mb-3 flex items-center justify-center gap-2 bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition">
+      <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook" class="w-5 h-5">
+      Continue with Facebook
+    </button>
+
+    <!-- Login with Phone -->
+    <button class="w-full mb-3 flex items-center justify-center gap-2 bg-green-500 text-white py-2 rounded-xl hover:bg-green-600 transition">
+      <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Phone" class="w-5 h-5">
+      Continue with Phone Number
+    </button>
+
+    <!-- Login with TikTok -->
+    <button class="w-full mb-6 flex items-center justify-center gap-2 bg-black text-white py-2 rounded-xl hover:bg-gray-800 transition">
+      <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" class="w-5 h-5">
+      Continue with TikTok
+    </button>
+
+    <p class="text-gray-500 text-sm mb-3">or login with email</p>
+
+    <!-- Email Login -->
+    <form onsubmit="return loginUser()" class="space-y-4">
+      <input type="email" placeholder="Enter your email" class="w-full border rounded-xl py-2 px-3 focus:ring-2 focus:ring-pink-400">
+      <input type="password" placeholder="Enter your password" class="w-full border rounded-xl py-2 px-3 focus:ring-2 focus:ring-pink-400">
+      <button type="submit" class="w-full bg-pink-500 text-white py-2 rounded-xl hover:bg-pink-600 transition">Login</button>
+    </form>
+
+    <p class="mt-4 text-gray-600 text-sm">
+      Don’t have an account? <a href="register.html" class="text-pink-600 font-semibold hover:underline">Register</a>
+    </p>
+  </div>
+
+  <script>
+    function loginUser() {
+      alert("Login successful! Redirecting to home page...");
+      window.location.href = "index.html"; // go to home after login
+      return false;
+    }
+  </script>
+
+</body>
+</html>

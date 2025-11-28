@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Recommendations - Lush Skin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 text-gray-800 font-sans">
+  <div class="max-w-3xl mx-auto mt-12 bg-white shadow-lg rounded-2xl p-8 text-center">
+    <h1 class="text-3xl font-bold text-pink-500 mb-6">Your AI Skincare Routine ✨</h1>
+    <div id="recommendations" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </div>
+
+  <script>
+    const recDiv = document.getElementById("recommendations");
+    const answers = JSON.parse(localStorage.getItem("quizAnswers"));
+
+    let products = [];
+
+    if (answers.skinType === "oily") {
+      products = [
+        { name: "Oil-Free Cleanser", price: "$18", img: "https://via.placeholder.com/150" },
+        { name: "Mattifying Toner", price: "$20", img: "https://via.placeholder.com/150" },
+        { name: "Light Moisturizer", price: "$22", img: "https://via.placeholder.com/150" }
+      ];
+    } else if (answers.skinType === "dry") {
+      products = [
+        { name: "Hydrating Cleanser", price: "$16", img: "https://via.placeholder.com/150" },
+        { name: "Hyaluronic Serum", price: "$28", img: "https://via.placeholder.com/150" },
+        { name: "Rich Moisturizer", price: "$24", img: "https://via.placeholder.com/150" }
+      ];
+    } else if (answers.skinType === "sensitive") {
+      products = [
+        { name: "Gentle Cleanser", price: "$17", img: "https://via.placeholder.com/150" },
+        { name: "Soothing Toner", price: "$19", img: "https://via.placeholder.com/150" },
+        { name: "Aloe Moisturizer", price: "$21", img: "https://via.placeholder.com/150" }
+      ];
+    } else {
+      products = [
+        { name: "Basic Cleanser", price: "$15", img: "https://via.placeholder.com/150" },
+        { name: "Vitamin Serum", price: "$25", img: "https://via.placeholder.com/150" },
+        { name: "Daily Cream", price: "$20", img: "https://via.placeholder.com/150" }
+      ];
+    }
+
+    recDiv.innerHTML = products.map(p => `
+      <div class="bg-pink-100 rounded-lg p-4 shadow hover:shadow-lg">
+        <img src="${p.img}" alt="${p.name}" class="mx-auto mb-4 rounded-lg">
+        <h3 class="font-semibold text-lg">${p.name}</h3>
+        <p class="text-gray-600 mb-2">${p.price}</p>
+        <button class="bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600">Buy Now</button>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

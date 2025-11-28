@@ -1,0 +1,306 @@
+    <!DOCTYPE html>
+    <html class="light" lang="en">
+    <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Lush Skin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "primary": {
+                                "DEFAULT": "#FDBFBF",
+                                "light": "#FFE4E4"
+                            },
+                            "secondary": "#A7E8D3",
+                            "text-primary": "#333333",
+                            "text-secondary": "#555555",
+                            "background-light": "#f6f8f8",
+                            "background-dark": "#102222",
+                        },
+                        fontFamily: {
+                            "display": ["Inter", "sans-serif"]
+                        },
+                        borderRadius: {
+                            "DEFAULT": "0.5rem",
+                            "lg": "1rem",
+                            "xl": "1.5rem",
+                            "full": "9999px"
+                        },
+                    },
+                },
+            }
+        </script>
+         <style>
+    html { scroll-behavior: smooth; }
+  </style>
+    <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+        </style>
+    <style>
+        body {
+        min-height: max(884px, 100dvh);
+        }
+    </style>
+    </head>
+    
+     <body class="bg-background-light dark:bg-background-dark font-display text-text-primary dark:text-white">
+    
+        <header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+  <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+    
+    <!-- Logo / Brand -->
+    <a href="#" class="text-2xl font-bold text-text-primary dark:text-white">Lush Skin</a>
+
+    <!-- Navigation Links -->
+    <nav class="hidden md:flex gap-6">
+      <a href="#login" class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary font-medium">Login</a>
+      <a href="#register" class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary font-medium">Register</a>
+    </nav>
+
+    <!-- Mobile menu button -->
+    <div class="md:hidden flex items-center">
+      <button id="mobile-menu-button" class="text-text-secondary dark:text-gray-400 focus:outline-none">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+    <a href="#how-it-works" class="block py-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary">How It Works</a>
+    <a href="#quiz" class="block py-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary">Quiz</a>
+    <a href="#recommendations" class="block py-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary">Recommendations</a>
+    <a href="#contact" class="block py-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary">Contact</a>
+    <a href="#login" class="block py-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary">Login</a>
+    <a href="#register" class="block py-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary">Register</a>
+</div>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</header>
+
+<!-- Login Modal -->
+<div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+  <div class="bg-white dark:bg-background-dark rounded-xl p-8 max-w-md w-full shadow-lg relative">
+    <h2 class="text-2xl font-bold text-text-primary dark:text-white mb-6 text-center">Login</h2>
+    <form class="flex flex-col gap-4">
+      <input type="email" placeholder="Email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-zinc-800 text-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-primary" required>
+      <input type="password" placeholder="Password" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-zinc-800 text-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-primary" required>
+      <button type="submit" class="bg-primary hover:bg-primary/80 text-text-primary font-bold py-3 rounded-lg transition">Login</button>
+    </form>
+    <p class="text-text-secondary dark:text-gray-400 text-sm text-center mt-4">
+      Don't have an account? <a href="#register" id="show-register" class="text-primary hover:underline">Register</a>
+    </p>
+    <button id="close-login" class="absolute top-4 right-4 text-text-secondary dark:text-gray-400 hover:text-primary">
+      <span class="material-symbols-outlined text-2xl">close</span>
+    </button>
+  </div>  
+</div>    
+
+<!-- Register Modal -->
+<div id="register-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+  <div class="bg-white dark:bg-background-dark rounded-xl p-8 max-w-md w-full shadow-lg relative">
+    <h2 class="text-2xl font-bold text-text-primary dark:text-white mb-6 text-center">Register</h2>
+    <form class="flex flex-col gap-4">
+      <input type="text" placeholder="Full Name" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-zinc-800 text-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-primary" required>
+      <input type="email" placeholder="Email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-zinc-800 text-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-primary" required>
+      <input type="password" placeholder="Password" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-zinc-800 text-text-primary dark:text-white focus:outline-none focus:ring-1 focus:ring-primary" required>
+      <button type="submit" class="bg-primary hover:bg-primary/80 text-text-primary font-bold py-3 rounded-lg transition">Register</button>
+    </form>
+    <p class="text-text-secondary dark:text-gray-400 text-sm text-center mt-4">
+      Already have an account? <a href="#login" id="show-login" class="text-primary hover:underline">Login</a>
+    </p>
+    <button id="close-register" class="absolute top-4 right-4 text-text-secondary dark:text-gray-400 hover:text-primary">
+      <span class="material-symbols-outlined text-2xl">close</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Login modal open/close
+  document.querySelectorAll('a[href="#login"]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('login-modal').classList.remove('hidden');
+    });
+  });
+  document.getElementById('close-login').addEventListener('click', () => {
+    document.getElementById('login-modal').classList.add('hidden');
+  });
+  document.getElementById('login-modal').addEventListener('click', e => {
+    if(e.target.id === 'login-modal') document.getElementById('login-modal').classList.add('hidden');
+  });
+
+  // Register modal open/close
+  document.querySelectorAll('a[href="#register"]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('register-modal').classList.remove('hidden');
+    });
+  });
+  document.getElementById('close-register').addEventListener('click', () => {
+    document.getElementById('register-modal').classList.add('hidden');
+  });
+  document.getElementById('register-modal').addEventListener('click', e => {
+    if(e.target.id === 'register-modal') document.getElementById('register-modal').classList.add('hidden');
+  });
+</script>
+    <div class="relative w-full @container">
+    <div class="p-4 @[480px]:p-8">
+    <div class="flex min-h-[60vh] flex-col items-center justify-center gap-6 rounded-xl bg-cover bg-center bg-no-repeat p-4 text-center @[480px]:gap-8" data-alt="Diverse group of people with healthy, glowing skin" style='background-image: linear-gradient(rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%), url("Blog_Creative_65.webp");'>
+    <div class="flex flex-col gap-4">
+    <h1 class="text-text-primary text-4xl font-black leading-tight tracking-tight @[480px]:text-6xl @[480px]:leading-tight">
+                            Your Personalized Skincare Journey Starts Here.
+                        </h1>
+    <h2 class="mx-auto max-w-2xl text-text-secondary text-lg font-normal leading-normal @[480px]:text-xl @[480px]:leading-normal">
+                            Our AI-powered technology analyzes your unique skin concerns to recommend the perfect products for you.
+                        </h2>
+    </div>
+    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary h-12 px-6 @[480px]:h-14 @[480px]:px-8 text-text-primary text-base font-bold leading-normal tracking-wide transition-colors hover:bg-primary/80 @[480px]:text-lg">
+    <span class="truncate">Get Your Free Analysis</span>
+    </button>
+    </div>
+    </div>
+    </div>
+    <div class="flex flex-col gap-10 px-4 py-10 @container md:px-8">
+    <div class="flex flex-col items-center gap-4 text-center">
+    <h1 class="text-text-primary dark:text-white tracking-tight text-3xl font-bold leading-tight @[480px]:text-4xl @[480px]:font-black @[480px]:leading-tight max-w-[720px]">
+                    How It Works
+                </h1>
+    <p class="text-text-secondary dark:text-gray-300 text-lg font-normal leading-normal max-w-[720px]">Three simple steps to your personalized routine.</p>
+    </div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-6 p-0">
+    <div class="flex flex-col flex-1 gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6 text-center items-center">
+    <div class="flex items-center justify-center rounded-full bg-primary-light h-16 w-16">
+    <span class="material-symbols-outlined text-primary text-4xl">edit_note</span>
+    </div>
+    <div class="flex flex-col gap-1">
+    <h2 class="text-text-primary dark:text-white text-xl font-bold leading-tight">Take a Quick Quiz</h2>
+    <p class="text-text-secondary dark:text-gray-400 text-base font-normal leading-normal">Answer a few questions about your skin.</p>
+    </div>
+    </div>
+    <div class="flex flex-col flex-1 gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6 text-center items-center">
+    <div class="flex items-center justify-center rounded-full bg-primary-light h-16 w-16">
+    <span class="material-symbols-outlined text-primary text-4xl">auto_awesome</span>
+    </div>
+    <div class="flex flex-col gap-1">
+    <h2 class="text-text-primary dark:text-white text-xl font-bold leading-tight">Get AI Recommendations</h2>
+    <p class="text-text-secondary dark:text-gray-400 text-base font-normal leading-normal">Our AI analyzes your answers to create a unique routine.</p>
+    </div>
+    </div>
+    <div class="flex flex-col flex-1 gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6 text-center items-center">
+    <div class="flex items-center justify-center rounded-full bg-primary-light h-16 w-16">
+    <span class="material-symbols-outlined text-primary text-4xl">shopping_cart</span>
+    </div>
+  
+  <div class="flex flex-col gap-1">
+    <h2 class="text-text-primary dark:text-white text-xl font-bold leading-tight">Shop Your Routine</h2>
+    <p class="text-text-secondary dark:text-gray-400 text-base font-normal leading-normal">
+      Purchase your recommended products with ease.
+    </p>
+    <a href="shop.html" class="mt-3 bg-primary text-text-primary font-bold px-6 py-2 rounded-full hover:bg-primary/80 transition">
+      Visit Shop
+    </a>
+  </div>
+</div>
+
+    </div>
+    </div>
+    <div class="bg-secondary/20 dark:bg-secondary/10 py-16">
+    <div class="container mx-auto px-4">
+    <h2 class="text-center text-3xl font-bold text-text-primary dark:text-white mb-12">What Our Customers Say</h2>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-background-dark p-6 shadow-sm">
+    <div class="flex items-center gap-4">
+    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Customer photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWq2ZrNuREgfsio3NlCBX59Hozx7hAmjfTzt871O2AN3Cb1i4WENeVjZwVUZRnfJ9AlARBEWtJiz8nRABHny3lwABewI5lPaxjGDj62aP6iS1SDIqFNvTLQxH2ZbytlqtVLe1aWe6E3Pw4EnZ4kwlMuEm31zfRuota3uGr-peMFP3_HyBOcgZN-4-ZHUQgB9pVpNgqSnthp-8rjuPSb38Vl_uvoR6X0pkm9M7SoQYKBhOSwbP2-vcc5a1F2iq9F9n9LnbLO14Lw9Yj");'></div>
+    <div class="flex-1">
+    <p class="text-text-primary dark:text-white text-base font-medium leading-normal">Sarah L.</p>
+    <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">2 weeks ago</p>
+    </div>
+    </div>
+    <div class="flex gap-0.5">
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    </div>
+    <p class="text-text-primary dark:text-gray-300 text-base font-normal leading-normal">"I've finally found a routine that works for my sensitive skin! The AI recommendations were spot on."</p>
+    </div>
+    <div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-background-dark p-6 shadow-sm">
+    <div class="flex items-center gap-4">
+    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Customer photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD6uIgQqPO3jxgiioZkMfmUXGjApWgw804WEWtlNCZwcnaAKxsymOxnxHCKLubMk58OFQd6wSVS6bhgRIHki_hjN5OUFTZJTiCABDmUfZrypEJO3HXzvrQ7SICTyHab9codntbz-WQS2wdfY1ABmecWy0ZOGnkmB-MeOzGfFPJl-2w-fZ0Gb32szFFnG_A5lvc6Wc03o8ABkgplGdaIjRkReGSjtmC-duxiN2r37zwSr8YKs-vjf3MUzSi14RyWz3_2GzOmhY-M5Seh");'></div>
+    <div class="flex-1">
+    <p class="text-text-primary dark:text-white text-base font-medium leading-normal">Michael B.</p>
+    <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">1 month ago</p>
+    </div>
+    </div>
+    <div class="flex gap-0.5">
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    </div>
+    <p class="text-text-primary dark:text-gray-300 text-base font-normal leading-normal">"I was skeptical at first, but the results speak for themselves. My skin has never looked better."</p>
+    </div>
+    <div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-background-dark p-6 shadow-sm">
+    <div class="flex items-center gap-4">
+    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Customer photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCiLY9ndGFB7i6KHYoFXMNQfl6p24oJL5EiCCOTQ8oGcOM3SBz8OMIsP-wXarLtnCQfITan91lJdimDkOk-he05fEzbsx0ClZCBS7xSM1qKYC1gT3OU_64RIgCj_qiVRcYnEZgy-CMlie0amggG9YVTxE9vA5T37lTZtT53AdG5omasFX8KRnhSTD4L6MifugeeCuxiDBWqjaGvxKJgNYl_T3bD4vmyU7IJkkGm8S6nWWhVGLGeo4QQgtt1VyLWcRa8ky_Ih_bIgy_u");'></div>
+    <div class="flex-1">
+    <p class="text-text-primary dark:text-white text-base font-medium leading-normal">Jessica T.</p>
+    <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">3 months ago</p>
+    </div>
+    </div>
+    <div class="flex gap-0.5">
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">star</span>
+    <span class="material-symbols-outlined text-gray-300 dark:text-gray-600">star</span>
+    </div>
+    <p class="text-text-primary dark:text-gray-300 text-base font-normal leading-normal">"A great starting point for anyone new to skincare. The product suggestions were helpful."</p>
+    </div>
+    </div>
+    </div>
+    </div>
+    <footer class="bg-background-light dark:bg-background-dark flex flex-col gap-6 px-5 py-10 text-center @container">
+    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 @[480px]:flex-row @[480px]:justify-center">
+    <a class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary text-base font-normal leading-normal" href="#">About Us</a>
+    <a class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary text-base font-normal leading-normal" href="#">Contact</a>
+    <a class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary text-base font-normal leading-normal" href="#">FAQ</a>
+    <a class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary text-base font-normal leading-normal" href="#">Terms of Service</a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-6">
+    <a class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+    <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+    </a>
+    <a class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+    <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919A118.828 118.828 0 0112 2.163zm0 2.882c-3.152 0-3.486.012-4.706.068-2.614.12-3.834 1.341-3.953 3.953-.056 1.22-.068 1.554-.068 4.706s.012 3.486.068 4.706c.12 2.613 1.34 3.834 3.953 3.953 1.22.056 1.554.068 4.706.068 3.152 0 3.486-.012 4.706-.068 2.613-.12 3.834-1.34 3.953-3.953.056-1.22.068-1.554.068-4.706s-.012-3.486-.068-4.706c-.12-2.613-1.34-3.834-3.953-3.953-1.22-.056-1.554-.068-4.706-.068zm0 3.882c-2.392 0-4.333 1.941-4.333 4.333s1.941 4.333 4.333 4.333 4.333-1.941 4.333-4.333-1.941-4.333-4.333-4.333zm0 7.333c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zm6.417-11.834c-.742 0-1.342.6-1.342 1.342s.6 1.342 1.342 1.342 1.342-.6 1.342-1.342-.6-1.342-1.342-1.342z"></path></svg>
+    </a>
+    <a class="text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+    <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6.549a8.68 8.68 0 01-2.48.683 4.346 4.346 0 001.9-2.384 8.775 8.775 0 01-2.738 1.047A4.333 4.333 0 0015.69 4.5c-2.38 0-4.312 1.932-4.312 4.312 0 .338.038.668.112.984-3.584-.18-6.762-1.896-8.89-4.504a4.307 4.307 0 00-.584 2.164c0 1.495.76 2.815 1.916 3.588a4.303 4.303 0 01-1.953-.538v.054c0 2.088 1.486 3.832 3.458 4.225a4.341 4.341 0 01-1.946.074 4.33 4.33 0 004.043 2.997 8.694 8.694 0 01-5.385 1.85c-.35 0-.695-.02-1.035-.06A12.312 12.312 0 008.31 20c7.14 0 11.043-5.918 11.043-11.043 0-.168-.004-.336-.012-.502a7.89 7.89 0 001.938-2.023l.001-.001z"></path></svg>
+    </a>
+    </div>
+    
+    </footer>
+    <!-- Footer -->
+<footer class="bg-gray-100 text-center py-6">
+  <p class="text-gray-600">© 2025 Lush Skin. All rights reserved.</p>
+</footer>
+    </body></html>  
